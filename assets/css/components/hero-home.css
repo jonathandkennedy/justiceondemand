@@ -1,0 +1,136 @@
+.hero-home {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: max(38rem, 100svh);
+  overflow: hidden;
+  background: #939393;
+}
+
+.hero-home__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: min(100%, 83rem);
+  margin: auto;
+  padding: clamp(7rem, 20vh, 18.5rem) var(--section-padding-x) clamp(9rem, 21vh, 18rem);
+  place-items: center;
+}
+
+.hero-home__media,
+.hero-home__scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-home__media {
+  z-index: -2;
+}
+
+.hero-home__image,
+.hero-home__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-home__scrim {
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(0 0 0 / 12%) 0%, rgb(0 0 0 / 28%) 100%);
+}
+
+.hero-home__content {
+  max-width: 68rem;
+  text-align: center;
+}
+
+.hero-home__title {
+  margin: 0;
+  color: var(--color-text-inverse);
+  font-family: var(--font-hero);
+  font-size: clamp(4rem, 8.3vw, 7.45rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-wrap: balance;
+  text-transform: uppercase;
+}
+
+.hero-home__subtitle {
+  max-width: 48rem;
+  margin: 0.6rem auto 0;
+  color: var(--color-text-inverse);
+  font-family: var(--font-hero);
+  font-size: clamp(1.05rem, 1.55vw, 1.375rem);
+  font-weight: var(--fw-regular);
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.hero-home__chevron {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: clamp(9rem, 22vw, 18.75rem);
+  pointer-events: none;
+}
+
+.hero-home__chevron svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-home__chevron-fill {
+  fill: #f7f9fc;
+}
+
+.hero-home__chevron-outline,
+.hero-home__chevron-accent {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-home__chevron-outline {
+  stroke: #0b0d11;
+  stroke-width: 22;
+}
+
+.hero-home__chevron-accent {
+  stroke: #1260d8;
+  stroke-width: 7;
+}
+
+.hero-home__chevron-accent--outer {
+  stroke: #1d76f2;
+}
+
+@media (max-width: 768px) {
+  .hero-home {
+    min-height: max(34rem, 100svh);
+  }
+
+  .hero-home__inner {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+
+  .hero-home__title {
+    font-size: clamp(3.25rem, 15vw, 5rem);
+    letter-spacing: 0.045em;
+  }
+
+  .hero-home__subtitle {
+    max-width: 31rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .hero-home__chevron {
+    height: clamp(6.5rem, 26vw, 10rem);
+  }
+}

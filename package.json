@@ -1,0 +1,15 @@
+{
+  "name": "justiceondemand-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Justice On Demand — static site rebuild (Arizona personal injury law firm)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "npx --yes serve dist",
+    "check": "node tools/check-site.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}

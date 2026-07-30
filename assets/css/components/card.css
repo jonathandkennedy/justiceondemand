@@ -1,0 +1,28 @@
+.ui-card {
+  position: relative;
+  height: fit-content;
+}
+
+.ui-card__icon {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.ui-card__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ui-card__content {
+  max-width: 780px;
+}
+
+.ui-card__title {
+  margin-top: var(--space-2);
+}
+
+.ui-card__description {
+  margin-top: var(--space-2);
+}
