@@ -358,7 +358,7 @@ function renderHome(page) {
         <a href="/contact-us/" class="button button-primary">Schedule a Free Consult</a>
         <a href="${site.phoneHref}" class="button button-ghost">Call ${esc(site.phoneDisplay)}</a>
       </div>
-      <p class="hero-home__proof">★★★★★ 5.0 rating · ${site.google.reviewCount}+ Google reviews · Thousands of cases settled</p>
+      <p class="hero-home__proof"><span class="hero-home__proof-stars" aria-hidden="true">★★★★★</span> 5.0 rating · ${site.google.reviewCount}+ Google reviews · Thousands of cases settled</p>
     </div>
   </div>
   <div class="hero-home__chevron" aria-hidden="true">${T.chevronDivider}</div>

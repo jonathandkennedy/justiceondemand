@@ -1300,3 +1300,28 @@ html.menu-open {
   width: 160px;
   height: auto;
 }
+
+/* ---------- hero framing fixes ---------- */
+/* Keep the attorney's head in frame: bias the crop toward the top of the
+   source video instead of dead center. */
+.hero-home__video,
+.hero-home__image {
+  object-position: 50% 14%;
+}
+/* Seat the headline in the lower third (per the Figma hero) so the text sits
+   over the torso, not the face. */
+.hero-home__inner {
+  padding-top: clamp(16rem, 42svh, 26rem);
+  padding-bottom: clamp(8rem, 16svh, 13rem);
+}
+@media (max-width: 768px) {
+  .hero-home__inner {
+    padding-top: clamp(13rem, 38svh, 18rem);
+    padding-bottom: 7.5rem;
+  }
+}
+.hero-home__proof-stars {
+  color: var(--color-brand-gold);
+  letter-spacing: 0.12em;
+  margin-right: 2px;
+}
