@@ -25,6 +25,81 @@ const H1_OVERRIDES = {
 };
 for (const p of manifest) if (H1_OVERRIDES[p.path]) p.h1 = H1_OVERRIDES[p.path];
 
+// SEO fixes found by tools/audit-content.py: de-duplicate titles/descriptions
+// that shipped identical in the export.
+const SEO_OVERRIDES = {
+  "/arizona-car-accident-lawyer-free-consultation/": {
+    seo_title: "Arizona Car Accident Lawyer | Free Consultation | Justice On Demand",
+  },
+  "/locations/justice-on-demand-gilbert-az-location/": {
+    seo_desc: "Visit Justice On Demand's Gilbert office at 1525 S. Higley Rd. Suite 104 — free consultations with an Arizona personal injury attorney, 24/7. Call (480) 934-0676.",
+  },
+  "/locations/justice-on-demand-mesa-az-location/": {
+    seo_desc: "Justice On Demand's Mesa office near Crismon Rd. and US 60 — free consultations with an Arizona personal injury attorney, 24/7. Call (480) 934-0676.",
+  },
+  "/locations/justice-on-demand-queen-creek-az-location/": {
+    seo_desc: "Justice On Demand's Queen Creek office at 24871 S. Ellsworth Rd. — free consultations with an Arizona personal injury attorney, 24/7. Call (480) 934-0676.",
+  },
+  "/contact-justice-on-demand/": {
+    seo_desc: "Reach Justice On Demand any time — 24/7 phone, email, or our secure contact form. Free consultations with an Arizona personal injury attorney: (480) 934-0676.",
+  },
+};
+for (const p of manifest) if (SEO_OVERRIDES[p.path]) Object.assign(p, SEO_OVERRIDES[p.path]);
+
+// The Phoenix landing page is the de-facto Phoenix city hub (linked from the
+// Locations nav) — treat it as one.
+const phx = byPath.get("/personal-injury-attorney-for-phoenix-az/");
+if (phx) phx.template = "city-hub";
+
+// Two-way contextual links between standalone landing pages and their primary
+// counterparts, so no indexable page is a contextual orphan.
+const LANDING_RELATED = {
+  "/arizona-car-accident-lawyer-free-consultation/": [
+    { label: "Phoenix Car Accident Attorney", path: "/phoenix-car-accident-attorney/" },
+    { label: "Car Accidents Practice Overview", path: "/car-accidents/" },
+    { label: "Contact Us — Free Consultation", path: "/contact-us/" },
+  ],
+  "/car-accidents-lawyer/": [
+    { label: "Phoenix Car Accident Attorney", path: "/phoenix-car-accident-attorney/" },
+    { label: "Car Accidents Practice Overview", path: "/car-accidents/" },
+    { label: "Arizona Car Accident Lawyer — Free Consultation", path: "/arizona-car-accident-lawyer-free-consultation/" },
+  ],
+  "/personal-injury-lawyer-for-arizona/": [
+    { label: "Personal Injury Attorney for Phoenix", path: "/personal-injury-attorney-for-phoenix-az/" },
+    { label: "All Practice Areas", path: "/practice-areas/" },
+    { label: "Our Arizona Offices", path: "/locations/" },
+  ],
+  "/about-justice-on-demand/": [
+    { label: "About Us", path: "/about-us/" },
+    { label: "Why Choose Justice On Demand", path: "/why-choose-jod/" },
+    { label: "Meet Us — Free Consultation", path: "/contact-us/" },
+  ],
+  "/contact-justice-on-demand/": [
+    { label: "Contact Us", path: "/contact-us/" },
+    { label: "Our Arizona Offices", path: "/locations/" },
+  ],
+  "/car-accidents/": [
+    { label: "Phoenix Car Accident Attorney", path: "/phoenix-car-accident-attorney/" },
+    { label: "Arizona Car Accident Lawyer — Free Consultation", path: "/arizona-car-accident-lawyer-free-consultation/" },
+    { label: "Car Accident Lawyers (Overview)", path: "/car-accidents-lawyer/" },
+  ],
+  "/about-us/": [
+    { label: "About Justice On Demand", path: "/about-justice-on-demand/" },
+    { label: "Why Choose Justice On Demand", path: "/why-choose-jod/" },
+    { label: "Meet Our Attorneys — Free Consultation", path: "/contact-us/" },
+  ],
+  "/personal-injury-attorney-for-phoenix-az/": [
+    { label: "Personal Injury Lawyer for Arizona", path: "/personal-injury-lawyer-for-arizona/" },
+    { label: "All Practice Areas", path: "/practice-areas/" },
+    { label: "Our Arizona Offices", path: "/locations/" },
+  ],
+};
+const CONTACT_RELATED = [
+  { label: "More Ways to Reach Justice On Demand", path: "/contact-justice-on-demand/" },
+  { label: "Our Arizona Offices", path: "/locations/" },
+  { label: "About Us", path: "/about-us/" },
+];
+
 /* --------------------------------------------------------- body processing */
 
 /** WordPress renders content through wpautop; the raw export has loose text
@@ -73,6 +148,55 @@ function processBody(page, body) {
   body = body.replace(/<p[^>]*>(?:\s|&nbsp;)*<\/p>/g, "");
   // 3. external links: new tab + noopener
   body = body.replace(/<a href="(https?:\/\/(?!justiceondemand\.com)[^"]+)"(?![^>]*rel=)/g, '<a href="$1" rel="noopener" target="_blank"');
+  return body;
+}
+
+/* Conservative contextual auto-linker: link the FIRST plain-text mention of a
+ * high-value phrase inside a <p>, max 4 added links per page, never linking a
+ * page to itself or to a target it already links. */
+const LINK_PHRASES = [
+  ["Phoenix car accident attorney", "/phoenix-car-accident-attorney/"],
+  ["Phoenix car accident lawyer", "/phoenix-car-accident-attorney/"],
+  ["Phoenix truck accident attorney", "/phoenix-truck-accident-attorney/"],
+  ["Phoenix truck accident lawyer", "/phoenix-truck-accident-attorney/"],
+  ["Phoenix motorcycle accident attorney", "/phoenix-motorcycle-accident-attorney/"],
+  ["Phoenix rideshare accident attorney", "/phoenix-rideshare-accident-attorney/"],
+  ["Phoenix slip and fall accident attorney", "/phoenix-slip-and-fall-accident-attorney/"],
+  ["personal injury attorney in Phoenix", "/personal-injury-attorney-for-phoenix-az/"],
+  ["wrongful death claim", "/wrongful-death-lawyer/"],
+  ["traumatic brain injury", "/traumatic-brain-injury-lawyer/"],
+  ["insurance bad faith", "/insurance-bad-faith-lawyer/"],
+  ["pedestrian accident", "/pedestrian-accident/"],
+  ["dog bite", "/dog-bite-attorney/"],
+  ["hit-and-run", "/hit-and-run-lawyer/"],
+];
+
+function autolink(body, page) {
+  let added = 0;
+  const already = new Set([...body.matchAll(/<a [^>]*href="(\/[^"#]*)"/g)].map((m) => m[1]));
+  for (const [phrase, target] of LINK_PHRASES) {
+    if (added >= 4) break;
+    if (target === page.path || already.has(target)) continue;
+    if (page.path.startsWith(target)) continue; // don't link a child up to its own hub twice over
+    const re = new RegExp(`(<p[^>]*>)([\\s\\S]*?)(</p>)`, "g");
+    let done = false;
+    body = body.replace(re, (m, open, inner, close) => {
+      if (done) return m;
+      const idx = inner.toLowerCase().indexOf(phrase.toLowerCase());
+      if (idx === -1) return m;
+      // skip if the match sits inside an existing anchor or any tag
+      const before = inner.slice(0, idx);
+      if ((before.match(/<a /g) || []).length !== (before.match(/<\/a>/g) || []).length) return m;
+      if (before.lastIndexOf("<") > before.lastIndexOf(">")) return m;
+      const original = inner.slice(idx, idx + phrase.length);
+      done = true;
+      return open + before + `<a href="${target}">${original}</a>` + inner.slice(idx + phrase.length) + close;
+    });
+    if (done) {
+      added++;
+      already.add(target);
+    }
+  }
   return body;
 }
 
@@ -145,9 +269,22 @@ function renderInterior(page, body) {
 
   let bodyHtml = T.heroInternal(site, { kicker, title: page.h1, trail });
   bodyHtml += T.trustBar(site);
-  bodyHtml += `<article class="content-page"><div class="content-page__inner prose">${injectCta(body, site)}</div></article>`;
+  bodyHtml += `<article class="content-page"><div class="content-page__inner prose">${injectCta(autolink(body, page), site)}</div></article>`;
   if (kids.length) bodyHtml += T.relatedCards(`${page.title}: How We Can Help`, kids);
   if (sibs.length && parent) bodyHtml += T.relatedCards(`More from ${parent.title}`, [...sibs, { label: `← ${parent.title}`, path: parent.path }]);
+  if (page.template === "practice-index") {
+    const hubs = manifest.filter((x) => x.template === "practice-hub").map((x) => ({ label: x.title, path: x.path }));
+    const roots = manifest.filter((x) => x.template === "practice").map((x) => ({ label: x.title, path: x.path }));
+    bodyHtml += T.relatedCards("Phoenix Practice Area Hubs", hubs);
+    bodyHtml += T.relatedCards("Every Injury Case We Handle", roots);
+  }
+  if (page.template === "locations-index") {
+    const cityHubs = manifest.filter((x) => x.template === "city-hub").map((x) => ({ label: x.title, path: x.path }));
+    const offices = site.offices.map((o) => ({ label: o.name, path: o.path }));
+    bodyHtml += T.relatedCards("City Pages", cityHubs);
+    bodyHtml += T.relatedCards("Visit an Office", offices);
+  }
+  if (LANDING_RELATED[page.path]) bodyHtml += T.relatedCards("Related Pages", LANDING_RELATED[page.path]);
   bodyHtml += T.reviewsBand(site);
 
   const head =
@@ -203,7 +340,7 @@ function renderPost(page, body) {
     <h1 class="post-header__title">${esc(page.h1)}</h1>
     <p class="post-header__meta">By ${esc(site.name)} · <time datetime="${page.date}">${dateFmt}</time></p>
   </div></header>
-  <div class="content-page__inner prose">${body}</div>
+  <div class="content-page__inner prose">${autolink(body, page)}</div>
 </article>`;
   bodyHtml += T.ctaBand(site, { title: "Hurt in an accident? Get answers today.", text: "Free consultation with an Arizona personal injury attorney — available 24/7." });
   const recent = manifest.filter((p) => p.type === "post" && p.path !== page.path).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
@@ -267,6 +404,7 @@ function renderContact(page, body) {
   </div>
 </section>`;
   bodyHtml += `<article class="content-page"><div class="content-page__inner prose">${body}</div></article>`;
+  bodyHtml += T.relatedCards("Related Pages", CONTACT_RELATED);
   bodyHtml += T.reviewsBand(site);
   const head = S.headMeta({ site, page, title, desc }) + S.ldTag(S.webPageSchema(site, page, title, desc)) + S.ldTag(S.breadcrumbSchema(site, trail));
   return T.layout({ site, page, headHtml: head, bodyHtml, bodyClass: "page-contact" });
@@ -277,7 +415,8 @@ function renderSimple(page, body, { showCta = true } = {}) {
   const title = S.resolveTitle(page, site);
   const desc = S.metaDescription(page, site, body);
   let bodyHtml = T.heroInternal(site, { kicker: site.tagline, title: page.h1, trail, compact: true });
-  bodyHtml += `<article class="content-page"><div class="content-page__inner prose">${body}</div></article>`;
+  bodyHtml += `<article class="content-page"><div class="content-page__inner prose">${autolink(body, page)}</div></article>`;
+  if (LANDING_RELATED[page.path]) bodyHtml += T.relatedCards("Related Pages", LANDING_RELATED[page.path]);
   if (showCta) bodyHtml += T.ctaBand(site);
   const head = S.headMeta({ site, page, title, desc }) + S.ldTag(S.webPageSchema(site, page, title, desc)) + S.ldTag(S.breadcrumbSchema(site, trail));
   return T.layout({ site, page, headHtml: head, bodyHtml, bodyClass: `page-${page.template}` });
