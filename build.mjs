@@ -301,12 +301,12 @@ function renderHome(page) {
   const title = "Phoenix Personal Injury Lawyer | Justice On Demand — No Fee Unless We Win";
   const desc = "Injured in Arizona? Justice On Demand's Phoenix personal injury attorneys work on 100% contingency with a 30-day no-risk guarantee. Free consultation 24/7 — call (480) 934-0676.";
   const services = [
-    { label: "Car Accidents", path: "/phoenix-car-accident-attorney/", img: "/assets/img/uploads/Can-a-Phoenix-Car-Accident-Attorney-Help-After-a-Parking-Lot-Crash-image.webp" },
-    { label: "Truck Accidents", path: "/phoenix-truck-accident-attorney/", img: "/assets/img/uploads/Call-Justice-On-Demand-and-Speak-With-a-Phoenix-Truck-Accident-Attorney.webp" },
+    { label: "Car Accidents", path: "/phoenix-car-accident-attorney/", img: "/assets/img/uploads/Call-a-Car-Accident-Lawyer-in-Tucson-at-Justice-On-Demand-Get-a-Free-Case-Review-Image.webp" },
+    { label: "Truck Accidents", path: "/phoenix-truck-accident-attorney/", img: "/assets/img/uploads/Contact-Truck-Accident-Lawyer-in-Surprise-Justice-on-Demand-Image.webp" },
     { label: "Motorcycle Accidents", path: "/phoenix-motorcycle-accident-attorney/", img: "/assets/img/uploads/Call-Justice-On-Demand-and-Talk-to-a-Phoenix-Motorcycle-Accident-Attorney.webp" },
-    { label: "Rideshare Accidents", path: "/phoenix-rideshare-accident-attorney/", img: "/assets/img/uploads/Call-Justice-On-Demand-for-a-Phoenix-Rideshare-Accident-Attorney.webp" },
-    { label: "Slip & Fall Accidents", path: "/phoenix-slip-and-fall-accident-attorney/", img: "/assets/img/uploads/Call-Justice-On-Demand-for-a-Phoenix-Slip-and-Fall-Accident-Attorney.webp" },
-    { label: "Wrongful Death", path: "/wrongful-death-lawyer/", img: "/assets/img/uploads/Speak-With-a-Fatal-Truck-Accident-Lawyer-in-Phoenix-Today.webp" },
+    { label: "Rideshare Accidents", path: "/phoenix-rideshare-accident-attorney/", img: "/assets/img/uploads/Finding-the-Right-Lyft-Accident-Lawyer-in-Phoenix-After-a-Serious-Crash-image.webp" },
+    { label: "Slip & Fall Accidents", path: "/phoenix-slip-and-fall-accident-attorney/", img: "/assets/img/uploads/Common-Causes-of-Slip-and-Fall-Accidents-in-Gilbert-Arizona.webp" },
+    { label: "Wrongful Death", path: "/wrongful-death-lawyer/", img: "/assets/img/uploads/How-Arizona-Liability-Works-After-a-Truck-Accident-in-Tempe-Arizona.webp" },
     { label: "All Practice Areas", path: "/practice-areas/", img: "/assets/img/practice-areas-justice-on-demand.jpg" },
   ];
   const serviceCards = services
@@ -380,14 +380,21 @@ function renderHome(page) {
 </section>
 
 <section class="about-band">
-  <div class="about-band__inner">
-    <p class="about-band__kicker">Meet Your Attorney</p>
-    <h2 class="about-band__title">Christian Pedersen. Your Personal Injury Attorney.</h2>
-    <p class="about-band__text">${esc(site.attorney.bio)}</p>
-    <p class="about-band__text">With honest and aggressive representation, you can rest assured you'll receive the best possible outcome for your case — and you'll always know who's handling it.</p>
-    <div class="about-band__actions">
-      <a href="/about-us/" class="button button-light">About the Firm</a>
-      <a href="/contact-us/" class="button button-primary">Talk to an Attorney</a>
+  <div class="about-band__inner about-band__inner--split">
+    <figure class="about-band__portrait">
+      <img src="/assets/img/christian-pedersen.webp" alt="Attorney Christian Pedersen, founding partner of Justice On Demand" width="900" height="1200" loading="lazy" decoding="async">
+    </figure>
+    <div class="about-band__copy">
+      <p class="about-band__kicker">Meet Your Attorney</p>
+      <h2 class="about-band__title">Christian Pedersen. Your Personal Injury Attorney.</h2>
+      <p class="about-band__text">${esc(site.attorney.bio)}</p>
+      <p class="about-band__text">With honest and aggressive representation, you can rest assured you'll receive the best possible outcome for your case — and you'll always know who's handling it.</p>
+      <img class="about-band__signature" src="/assets/img/cp-signature.png" alt="" width="338" height="90" loading="lazy" decoding="async">
+      <div class="about-band__actions">
+        <a href="/about-us/" class="button button-light">About the Firm</a>
+        <a href="/contact-us/" class="button button-primary">Talk to an Attorney</a>
+      </div>
+      <img class="about-band__badge" src="/assets/img/badge-qc-chamber.png" alt="Member of the Queen Creek Chamber of Commerce" width="360" height="92" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
