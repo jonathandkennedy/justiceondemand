@@ -542,7 +542,9 @@ function renderHome(page) {
         <a href="/about-us/" class="button button-light">About the Firm</a>
         <a href="/contact-us/" class="button button-primary">Talk to an Attorney</a>
       </div>
-      <img class="about-band__badge" src="/assets/img/badge-qc-chamber.png" alt="Member of the Queen Creek Chamber of Commerce" width="360" height="92" loading="lazy" decoding="async">
+      <a class="about-band__badge-link" href="${site.chamber.url}" rel="noopener" target="_blank" aria-label="${esc(site.chamber.label)} — view our member profile">
+        <img class="about-band__badge" src="/assets/img/badge-qc-chamber.png" alt="${esc(site.chamber.label)}" width="360" height="92" loading="lazy" decoding="async">
+      </a>
     </div>
   </div>
 </section>

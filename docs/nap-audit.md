@@ -92,8 +92,9 @@ category **Personal injury attorney**. Site total: **63 Google reviews at 5.0**.
 | Google | Mesa office (Baseline Rd) | 5.0 | 13 |
 | Google | Mesa office (Hampton Ave) | 5.0 | 4 |
 | Yelp | Gilbert | — | — (blocked from automated read; fill in from the listing) |
+| Queen Creek Chamber of Commerce | Member profile | — | — |
 
-All five are linked from the footer, from the reviews section ("See every
+All are linked from the footer, from the reviews section ("See every
 review"), and declared in the organization schema's `sameAs` — which ties the
 website entity to the firm's claimed listings and helps Google consolidate the
 brand across citations.
@@ -114,3 +115,13 @@ Google" — no review text is invented. Paste the full text to replace them.
 
 Yelp review text is still outstanding (Yelp blocks automated reads); it needs
 either a manual paste or a Yelp Fusion API key.
+
+## Chamber of Commerce citation
+
+The Queen Creek Chamber of Commerce membership badge on the homepage links to
+the firm's member profile at
+<https://queencreekchamber.com/business-profiles/justice-on-demand/> (verified
+200 OK) and is included in the organization schema's `sameAs`. Chamber
+directories are high-trust local citations, so the reciprocal link is worth
+keeping accurate — confirm the NAP shown on that profile matches the site's
+Gilbert HQ record.
