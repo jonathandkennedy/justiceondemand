@@ -11,13 +11,27 @@ nearly 1:1.
 ## Quick start
 
 ```bash
-npm run build   # generates the full site into dist/
-npm run serve   # serves dist/ locally
-npm run check   # QA: URL parity, broken refs, titles/descriptions/canonicals/H1s
+git clone -b claude/justice-on-demand-redesign-oxbqda \
+  https://github.com/jonathandkennedy/justiceondemand.git
+cd justiceondemand
+npm run dev     # build + serve at http://localhost:8080
 ```
 
-No runtime dependencies; the generator is plain Node (`build.mjs`).
-`playwright` is a dev dependency used only by `tools/screenshot.mjs`.
+Other scripts:
+
+```bash
+npm run build   # generate the full site into dist/
+npm run serve   # serve an existing dist/ (npm run serve -- 3000 for another port)
+npm run check   # QA: URL parity, broken refs, titles/descriptions/canonicals/H1s
+npm run audit   # editorial + interlinking audit (needs python3)
+```
+
+Requires Node 18+ and nothing else — no install step, no runtime dependencies.
+The generator is plain Node (`build.mjs`) and `tools/serve.mjs` is a
+dependency-free static server that resolves pretty URLs (`/foo/` →
+`dist/foo/index.html`) and serves the real 404 page, so local browsing matches
+production. `playwright` is a dev dependency used only by
+`tools/screenshot.mjs`.
 
 ## Layout
 
