@@ -10,90 +10,107 @@ launch.
 
 | Field | Value | Everywhere |
 | --- | --- | --- |
-| Business name | Justice On Demand | ✔ site, GBP ×3 |
-| Phone | (480) 934-0676 | ✔ site, all 3 GBP listings |
-| Hours | Open 24 hours | ✔ GBP ×3; now shown sitewide |
+| Business name | Justice On Demand | ✔ site, all GBP listings |
+| Phone | (480) 934-0676 | ✔ site, all GBP listings |
+| Hours | Open 24 hours | ✔ all GBP listings; now shown sitewide |
 | Category | Personal injury attorney | ✔ |
 | Queen Creek address | 24871 S. Ellsworth Rd. Suite 100-432, Queen Creek, AZ 85142 | ✔ site + GBP (5.0★, 31 reviews) |
 
-## Discrepancies to resolve
+## Corrected: the firm has FOUR offices, not three
 
-1. **Mesa office address conflict.**
-   - Site (Mesa location page, newest content): **10207 E. Hampton Avenue
-     Suite 201, Mesa AZ 85209** ("near Crismon and US 60") — used on the built
-     site.
-   - Google Business Profile (updated 2026-07-12): **1148 W Baseline Rd, Mesa,
-     AZ 85210** (5.0★, 13 reviews).
-   - The site's own Gilbert page also lists "1148 W. Baseline Rd., Mesa" in its
-     office list — the export is internally inconsistent.
-   - **Action:** confirm which Mesa address is current. If the office moved to
-     Hampton Ave, update the GBP listing; otherwise update the Mesa location
-     page (`content/pages/justice-on-demand-mesa-az-location.html`,
-     `content/site.json`).
+Client confirmation (July 31, 2026) plus Google Business Profile screenshots
+resolved two findings I had recorded incorrectly in the first pass:
 
-2. **Chandler GBP has no matching site page.**
-   - GBP: 3930 S Alma School Rd Ste 5a, Chandler, AZ 85248 (5.0★, 6 reviews,
-     claimed).
-   - The site has a Chandler *service-area* page
-     (`/chandler-personal-injury-attorney/`) but no Chandler *office/location*
-     page under `/locations/`.
-   - **Action:** if the Chandler office is active, add a location page (and
-     link it from the GBP website field). If not, retire the GBP listing.
+1. **The Mesa "address conflict" was not a conflict — there are two Mesa
+   offices.** Both are live, claimed, and 5.0-rated:
+   - **1148 W. Baseline Rd., Mesa AZ 85210** (west Mesa) — 13 reviews
+   - **10207 E. Hampton Ave. Ste 201, Mesa AZ 85209** (east Mesa) — 4 reviews
 
-3. **Gilbert: Yelp listing exists, Google Business Profile does not.**
-   The firm has a Yelp page for Gilbert
-   (yelp.com/biz/justice-on-demand-gilbert), but local-pack searches centered
-   on 1525 S. Higley Rd — at both 8 km and 40 km radius — return **no Google
-   Business Profile for Gilbert**; only Queen Creek, Mesa, and Chandler.
-   Since Gilbert is the primary/HQ office on both the old and new site,
-   creating and claiming a Gilbert GBP is the single highest-impact local SEO
-   action available. Keep the Yelp listing's NAP identical to the site's.
+   The site previously had only the Hampton Ave page. A page for the Baseline
+   Rd office has been added at
+   `/locations/justice-on-demand-mesa-baseline-az-location/` with its own
+   LocalBusiness schema, so each office is separately indexable.
+
+2. **Gilbert DOES have a Google Business Profile** — 1525 S. Higley Rd. Ste
+   104, Gilbert AZ 85296, 5.0 across 15 reviews, with photos and owner
+   responses. My earlier "no Gilbert GBP" conclusion came from local-pack API
+   searches that didn't surface it; the knowledge panel confirms it exists.
+   Gilbert is correctly the primary office in the site's organization schema.
+
+### Verified NAP (all four offices)
+
+| Office | Address | Google rating | Reviews |
+| --- | --- | ---: | ---: |
+| Gilbert (HQ) | 1525 S. Higley Rd. Ste 104, Gilbert, AZ 85296 | 5.0 | 15 |
+| Queen Creek | 24871 S. Ellsworth Rd. Ste 100-432, Queen Creek, AZ 85142 | 5.0 | 31 |
+| Mesa — Baseline | 1148 W. Baseline Rd., Mesa, AZ 85210 | 5.0 | 13 |
+| Mesa — Hampton | 10207 E. Hampton Ave. Ste 201, Mesa, AZ 85209 | 5.0 | 4 |
+
+Shared across all four: phone **(480) 934-0676**, hours **open 24 hours**,
+category **Personal injury attorney**. Site total: **63 Google reviews at 5.0**.
+
+### Still open
+
+1. **A fifth claimed Google listing exists in Chandler** — 3930 S. Alma School
+   Rd. Ste 5a, Chandler AZ 85248 (5.0, 6 reviews, claimed, last updated June
+   2026). The client lists only four offices, so this listing is either a
+   closed location or one that was overlooked. Confirm: if the office is
+   closed, mark it closed in Google rather than deleting it (deleting loses the
+   6 reviews); if it is active, it needs a location page like the others.
+2. **Yelp rating/review count for the Gilbert listing** is not yet recorded —
+   Yelp blocks automated reads. Fill in from the live listing.
+3. **Mesa/Hampton geo coordinates are approximate** (33.3936, -111.6367),
+   derived from the street address rather than the listing. Worth confirming
+   against the GBP so the map pin and schema are exact.
 
 ## Data sources
 
 - WordPress export 2026-07-30 (site content of record).
+- Client confirmation of the four active offices, 2026-07-31, with Google
+  knowledge-panel and local-pack screenshots.
 - Google Business listings via local search API, July 2026:
   - Queen Creek: cid 14816662524030698499
   - Mesa (Baseline Rd): cid 4286590709018090136
-  - Chandler: cid 20037480404293326
+  - Chandler: cid 20037480404293326 (see "Still open")
+  - Gilbert: knowledge panel kgmid /g/11y4bq__th
 
 ## How the built site handles it today
 
-- Each location page shows its own exported address.
-- Organization schema uses Gilbert as primary office with Mesa/Queen Creek as
-  sub-organizations; per-office LocalBusiness schema on each location page.
-- Review counts/ratings cited sitewide (5.0★ across 50 Google reviews) come
-  from the three claimed GBP listings above.
+- One location page per office, each with its own LocalBusiness schema, map
+  embed, and address — Gilbert, Queen Creek, Mesa/Baseline, Mesa/Hampton.
+- Organization schema uses Gilbert as the primary office and the other three as
+  sub-organizations.
+- Sitewide social proof cites **5.0 across 63 Google reviews** — the verified
+  sum of the four profiles (31 + 15 + 13 + 4).
 
-## Review profiles now linked from the site
+## Review profiles linked from the site
 
 | Network | Listing | Rating | Reviews |
 | --- | --- | ---: | ---: |
 | Google | Queen Creek office | 5.0 | 31 |
-| Google | Mesa office | 5.0 | 13 |
-| Google | Chandler office | 5.0 | 6 |
+| Google | Gilbert office | 5.0 | 15 |
+| Google | Mesa office (Baseline Rd) | 5.0 | 13 |
+| Google | Mesa office (Hampton Ave) | 5.0 | 4 |
 | Yelp | Gilbert | — | — (blocked from automated read; fill in from the listing) |
 
-All four are linked from the footer, from the reviews section ("See every
+All five are linked from the footer, from the reviews section ("See every
 review"), and declared in the organization schema's `sameAs` — which ties the
 website entity to the firm's claimed listings and helps Google consolidate the
 brand across citations.
 
 **Not marked up as `aggregateRating`.** Google's review-snippet policy
 disallows marking up ratings a business collected about itself on third-party
-sites. The 5.0/50-review figure appears as visible social proof with links to
+sites. The 5.0/63-review figure appears as visible social proof with links to
 the sources, which is compliant; adding the schema property would risk a manual
 action.
 
-## Testimonial text — pending
+## Testimonials
 
-`content/reviews.json` → `testimonials` drives the review cards. It is empty,
-so the section currently renders the verified per-profile rating summary.
-Google and Yelp both block automated reading of review text, so the quotes need
-to come from the client:
+`content/reviews.json` → `testimonials` holds six real reviews from the Gilbert
+Google profile, quoted verbatim and supplied by the client. Three were
+truncated by Google's "More" link: those keep only the visible text, end in an
+ellipsis, carry `truncated: true`, and link out with "Read full review on
+Google" — no review text is invented. Paste the full text to replace them.
 
-- paste the review text (reviewer name, star rating, date, source), or
-- supply a Google Places API key / Yelp Fusion API key for a compliant pull.
-
-Once populated, the cards render the real quotes with attribution and a link
-back to the source listing — no template changes needed.
+Yelp review text is still outstanding (Yelp blocks automated reads); it needs
+either a manual paste or a Yelp Fusion API key.

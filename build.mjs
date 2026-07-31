@@ -10,6 +10,14 @@ const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
 const site = readJSON("content/site.json");
 const manifest = readJSON("content/pages.json");
+// Pages that exist on the site but not in the WordPress export (e.g. offices
+// opened after the export). Merged here so re-importing never drops them.
+if (fs.existsSync("content/extra-pages.json")) {
+  const extra = readJSON("content/extra-pages.json");
+  const known = new Set(manifest.map((p) => p.path));
+  for (const p of extra) if (!known.has(p.path)) manifest.push(p);
+  manifest.sort((a, b) => a.path.localeCompare(b.path));
+}
 const reviews = readJSON("content/reviews.json");
 const imageManifest = fs.existsSync("assets/img/uploads/manifest.json")
   ? readJSON("assets/img/uploads/manifest.json")

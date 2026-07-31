@@ -23,21 +23,9 @@
       "zip": "85296",
       "primary": true,
       "path": "/locations/justice-on-demand-gilbert-az-location/",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Justice+On+Demand+1525+S+Higley+Rd+Suite+104+Gilbert+AZ+85296",
+      "mapsUrl": "https://www.google.com/search?kgmid=/g/11y4bq__th",
+      "reviews": 15,
       "geo": { "lat": 33.3327, "lng": -111.7204 }
-    },
-    {
-      "id": "mesa",
-      "city": "Mesa",
-      "name": "Justice On Demand – Mesa, AZ",
-      "street": "10207 E. Hampton Avenue Suite 201",
-      "locality": "Mesa",
-      "region": "AZ",
-      "zip": "85209",
-      "landmark": "near Crismon Rd. and the US 60 Freeway",
-      "path": "/locations/justice-on-demand-mesa-az-location/",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Justice+On+Demand+10207+E+Hampton+Avenue+Mesa+AZ+85209",
-      "geo": { "lat": 33.3936, "lng": -111.6367 }
     },
     {
       "id": "queen-creek",
@@ -49,16 +37,46 @@
       "zip": "85142",
       "path": "/locations/justice-on-demand-queen-creek-az-location/",
       "mapsUrl": "https://www.google.com/maps?cid=14816662524030698499",
+      "reviews": 31,
       "geo": { "lat": 33.2224608, "lng": -111.6331877 }
+    },
+    {
+      "id": "mesa-baseline",
+      "city": "Mesa",
+      "name": "Justice On Demand – Mesa (Baseline Rd), AZ",
+      "street": "1148 W. Baseline Rd.",
+      "locality": "Mesa",
+      "region": "AZ",
+      "zip": "85210",
+      "landmark": "west Mesa, near Dobson Ranch",
+      "path": "/locations/justice-on-demand-mesa-baseline-az-location/",
+      "mapsUrl": "https://www.google.com/maps?cid=4286590709018090136",
+      "reviews": 13,
+      "geo": { "lat": 33.3791081, "lng": -111.8588148 }
+    },
+    {
+      "id": "mesa-hampton",
+      "city": "Mesa",
+      "name": "Justice On Demand – Mesa (Hampton Ave), AZ",
+      "street": "10207 E. Hampton Avenue Suite 201",
+      "locality": "Mesa",
+      "region": "AZ",
+      "zip": "85209",
+      "landmark": "east Mesa, near Crismon Rd. and the US 60 Freeway",
+      "path": "/locations/justice-on-demand-mesa-az-location/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Justice+On+Demand+10207+E+Hampton+Ave+Ste+201+Mesa+AZ+85209",
+      "reviews": 4,
+      "geo": { "lat": 33.3936, "lng": -111.6367 }
     }
   ],
   "google": {
     "rating": 5,
-    "reviewCount": 50,
+    "reviewCount": 63,
     "profiles": [
       { "office": "queen-creek", "rating": 5, "reviews": 31, "url": "https://www.google.com/maps?cid=14816662524030698499" },
+      { "office": "gilbert", "rating": 5, "reviews": 15, "url": "https://www.google.com/search?kgmid=/g/11y4bq__th" },
       { "office": "mesa-baseline", "rating": 5, "reviews": 13, "url": "https://www.google.com/maps?cid=4286590709018090136" },
-      { "office": "chandler", "rating": 5, "reviews": 6, "url": "https://www.google.com/maps?cid=20037480404293326" }
+      { "office": "mesa-hampton", "rating": 5, "reviews": 4, "url": "https://www.google.com/maps/search/?api=1&query=Justice+On+Demand+10207+E+Hampton+Ave+Ste+201+Mesa+AZ+85209" }
     ]
   },
   "hours": "Open 24 Hours, 7 Days a Week",
