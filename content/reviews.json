@@ -1,5 +1,5 @@
 {
-  "_note": "Client testimonials shown on the site. Paste the real review text from the firm's Google and Yelp profiles into `testimonials` (quote, author, source, sourceUrl, rating, date). While `testimonials` is empty, the reviews section renders the verified rating summary from `profiles` instead. Only publish reviews the firm actually received; keep wording verbatim.",
+  "_note": "Real client reviews from the firm's Google Business Profile, quoted verbatim. Where Google truncated the review text with a 'More' link, the quote ends in an ellipsis and `truncated: true` — never complete a truncated review from imagination; paste the full text from the listing to replace it. Every Google profile shows a 100% five-star distribution, which is why each entry is rated 5.",
   "aggregate": {
     "rating": 5,
     "count": 50,
@@ -40,5 +40,60 @@
       "note": "Rating/review count not yet confirmed — Yelp blocks automated reads. Fill in from the live listing."
     }
   ],
-  "testimonials": []
+  "testimonials": [
+    {
+      "author": "Brent Clouse",
+      "quote": "When our daughter was in a car accident we called Christian at Justice on Demand and he took care of everything. He helped us understand what we needed to do to get everything from our car taken care of, medical care and documentation.…",
+      "rating": 5,
+      "source": "Google",
+      "sourceUrl": "https://www.google.com/search?kgmid=/g/11y4bq__th",
+      "dateText": "a year ago",
+      "truncated": true
+    },
+    {
+      "author": "Katelyn Woffinden",
+      "quote": "Had a great experience with Justice on Demand. Christian was involved and communicative throughout the whole process. Would highly recommend for all of your personal injury needs!",
+      "rating": 5,
+      "source": "Google",
+      "sourceUrl": "https://www.google.com/search?kgmid=/g/11y4bq__th",
+      "dateText": "2 years ago",
+      "truncated": false
+    },
+    {
+      "author": "Jasen Bean",
+      "quote": "I can't thank Justice on Demand enough for their exceptional service! After my car accident, I was overwhelmed and unsure of what to do. The personal injury attorneys at Justice on Demand stepped in and handled everything with utmost…",
+      "rating": 5,
+      "source": "Google",
+      "sourceUrl": "https://www.google.com/search?kgmid=/g/11y4bq__th",
+      "dateText": "2 years ago",
+      "truncated": true
+    },
+    {
+      "author": "Sumitkumar Bag",
+      "quote": "Justice On Demand provided exceptional legal support when I needed it most. Professional, responsive, and truly committed to client success. Highly recommended!",
+      "rating": 5,
+      "source": "Google",
+      "sourceUrl": "https://www.google.com/search?kgmid=/g/11y4bq__th",
+      "dateText": "a year ago",
+      "truncated": false
+    },
+    {
+      "author": "SouthGinger",
+      "quote": "I recently got into an accident at the start of 2024 (thanks snowbird), and my insurance company was barely willing to cover my costs. My friend recommended I get a personal injury attorney. I came to this place and worked with Christian,…",
+      "rating": 5,
+      "source": "Google",
+      "sourceUrl": "https://www.google.com/search?kgmid=/g/11y4bq__th",
+      "dateText": "2 years ago",
+      "truncated": true
+    },
+    {
+      "author": "Azoth Nightray",
+      "quote": "Christian did a wonderful job of representing me and getting the best outcome!",
+      "rating": 5,
+      "source": "Google",
+      "sourceUrl": "https://www.google.com/search?kgmid=/g/11y4bq__th",
+      "dateText": "3 months ago",
+      "truncated": false
+    }
+  ]
 }

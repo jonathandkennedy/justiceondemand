@@ -1368,3 +1368,32 @@ html.menu-open {
 .site-footer .footer__profiles a:hover {
   color: var(--color-brand-gold);
 }
+
+/* ---------- testimonial cards ---------- */
+.reviews-home__card {
+  min-height: 15rem;
+}
+.reviews-home__quote {
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.reviews-home__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.reviews-home__meta .reviews-home__author {
+  margin-right: auto;
+}
+@media (max-width: 900px) {
+  .reviews-home__track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+@media (max-width: 600px) {
+  .reviews-home__track {
+    grid-template-columns: 1fr;
+  }
+}
