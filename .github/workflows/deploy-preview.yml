@@ -54,8 +54,32 @@ jobs:
         with:
           path: dist
 
+  # Pages must be switched on in repository settings before anything can be
+  # deployed. Probe for it so a missing one-time setup shows up as a skipped
+  # job with instructions, rather than a red X and an opaque 404.
+  check-pages:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.probe.outputs.enabled }}
+    steps:
+      - id: probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages")
+          if [ "$code" = "200" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=GitHub Pages not enabled::The site built and passed QA, but there is nowhere to publish it yet. Enable it once at Settings -> Pages -> Source: GitHub Actions, then re-run this workflow."
+          fi
+
   deploy:
-    needs: build
+    needs: [build, check-pages]
+    if: needs.check-pages.outputs.enabled == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
