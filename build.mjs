@@ -8,6 +8,21 @@ import * as S from "./lib/seo.mjs";
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
+
+/* Preview builds (e.g. GitHub Pages project sites) are served from a subpath,
+ * so every root-relative URL needs prefixing. PREVIEW additionally marks the
+ * build noindex so a staging copy can never compete with the live domain. */
+const BASE = (process.env.BASE_PATH || "").replace(/\/+$/, "");
+const PREVIEW = process.env.PREVIEW === "1" || Boolean(BASE);
+
+/** Prefix root-relative href/src/poster values with the base path. Absolute
+ *  URLs, protocol-relative URLs, anchors and mailto:/tel: are left alone. */
+function rebase(html) {
+  if (!BASE) return html;
+  return html
+    .replace(/\b(href|src|poster|action)="\/(?!\/)/g, `$1="${BASE}/`)
+    .replace(/\b(href|src|poster|action)="\/"/g, `$1="${BASE}/"`);
+}
 const site = readJSON("content/site.json");
 const manifest = readJSON("content/pages.json");
 // Pages that exist on the site but not in the WordPress export (e.g. offices
@@ -300,7 +315,7 @@ function renderInterior(page, body) {
     S.headMeta({ site, page, title, desc }) +
     S.ldTag(S.webPageSchema(site, page, title, desc)) +
     S.ldTag(S.breadcrumbSchema(site, trail));
-  return T.layout({ site, page, headHtml: head, bodyHtml, bodyClass: `page-${page.template}` });
+  return T.layout({ preview: PREVIEW, base: BASE, site, page, headHtml: head, bodyHtml, bodyClass: `page-${page.template}` });
 }
 
 function renderLocation(page, body) {
@@ -333,7 +348,7 @@ function renderLocation(page, body) {
     S.headMeta({ site, page, title, desc }) +
     (office ? S.ldTag(S.localBusinessSchema(site, office)) : "") +
     S.ldTag(S.breadcrumbSchema(site, trail));
-  return T.layout({ site, page, headHtml: head, bodyHtml, bodyClass: "page-location" });
+  return T.layout({ preview: PREVIEW, base: BASE, site, page, headHtml: head, bodyHtml, bodyClass: "page-location" });
 }
 
 function renderPost(page, body) {
@@ -359,7 +374,7 @@ function renderPost(page, body) {
     S.headMeta({ site, page, title, desc, ogImage, ogType: "article" }) +
     S.ldTag(S.articleSchema(site, page, desc, ogImage)) +
     S.ldTag(S.breadcrumbSchema(site, trail));
-  return T.layout({ site, page, headHtml: head, bodyHtml, bodyClass: "page-post" });
+  return T.layout({ preview: PREVIEW, base: BASE, site, page, headHtml: head, bodyHtml, bodyClass: "page-post" });
 }
 
 function renderBlogIndex(page) {
@@ -383,7 +398,7 @@ function renderBlogIndex(page) {
   bodyHtml += `<section class="blog-index"><div class="blog-index__grid">${cards}</div></section>`;
   bodyHtml += T.reviewsBand(site, reviews);
   const head = S.headMeta({ site, page, title, desc }) + S.ldTag(S.webPageSchema(site, page, title, desc));
-  return T.layout({ site, page, headHtml: head, bodyHtml, bodyClass: "page-blog" });
+  return T.layout({ preview: PREVIEW, base: BASE, site, page, headHtml: head, bodyHtml, bodyClass: "page-blog" });
 }
 
 function renderContact(page, body) {
@@ -416,7 +431,7 @@ function renderContact(page, body) {
   bodyHtml += T.relatedCards("Related Pages", CONTACT_RELATED);
   bodyHtml += T.reviewsBand(site, reviews);
   const head = S.headMeta({ site, page, title, desc }) + S.ldTag(S.webPageSchema(site, page, title, desc)) + S.ldTag(S.breadcrumbSchema(site, trail));
-  return T.layout({ site, page, headHtml: head, bodyHtml, bodyClass: "page-contact" });
+  return T.layout({ preview: PREVIEW, base: BASE, site, page, headHtml: head, bodyHtml, bodyClass: "page-contact" });
 }
 
 function renderSimple(page, body, { showCta = true } = {}) {
@@ -428,7 +443,7 @@ function renderSimple(page, body, { showCta = true } = {}) {
   if (LANDING_RELATED[page.path]) bodyHtml += T.relatedCards("Related Pages", LANDING_RELATED[page.path]);
   if (showCta) bodyHtml += T.ctaBand(site);
   const head = S.headMeta({ site, page, title, desc }) + S.ldTag(S.webPageSchema(site, page, title, desc)) + S.ldTag(S.breadcrumbSchema(site, trail));
-  return T.layout({ site, page, headHtml: head, bodyHtml, bodyClass: `page-${page.template}` });
+  return T.layout({ preview: PREVIEW, base: BASE, site, page, headHtml: head, bodyHtml, bodyClass: `page-${page.template}` });
 }
 
 function renderThankYou(page, body) {
@@ -440,7 +455,7 @@ function renderThankYou(page, body) {
   ${body}
   </div></article>`;
   const head = `<meta name="robots" content="noindex,follow">` + S.headMeta({ site, page, title, desc: "Thank you — your free consultation request has been received." });
-  return T.layout({ site, page, headHtml: head, bodyHtml, bodyClass: "page-thank-you" });
+  return T.layout({ preview: PREVIEW, base: BASE, site, page, headHtml: head, bodyHtml, bodyClass: "page-thank-you" });
 }
 
 /* ---------------------------------------------------------------- home */
@@ -579,7 +594,7 @@ ${T.faqAccordion(faqs, "A Satisfaction Guarantee That Puts You First")}
     S.ldTag(S.orgSchema(site)) +
     S.ldTag(S.websiteSchema(site)) +
     S.ldTag(S.faqSchema(faqs));
-  return T.layout({ site, page, headHtml: head, bodyHtml, bodyClass: "home" });
+  return T.layout({ preview: PREVIEW, base: BASE, site, page, headHtml: head, bodyHtml, bodyClass: "home" });
 }
 
 /* ------------------------------------------------------------------ build */
@@ -623,7 +638,7 @@ for (const page of manifest) {
     default: html = renderInterior(page, body);
   }
   const out = page.path === "/" ? "index.html" : page.path.slice(1) + "index.html";
-  write(path.join(DIST, out), minifyHTML(html));
+  write(path.join(DIST, out), rebase(minifyHTML(html)));
   count++;
 }
 
@@ -665,8 +680,8 @@ for (const [from, to] of redirects) {
   write(
     path.join(DIST, from.slice(1) + "index.html"),
     `<!DOCTYPE html>\n<html lang="en-US"><head><meta charset="UTF-8"><title>Redirecting…</title>` +
-      `<meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="${site.domain}${to}">` +
-      `<meta name="robots" content="noindex"></head><body><p>This page has moved to <a href="${to}">${site.domain}${to}</a>.</p></body></html>\n`
+      `<meta http-equiv="refresh" content="0;url=${BASE}${to}"><link rel="canonical" href="${site.domain}${to}">` +
+      `<meta name="robots" content="noindex"></head><body><p>This page has moved to <a href="${BASE}${to}">${site.domain}${to}</a>.</p></body></html>\n`
   );
 }
 write(path.join(DIST, "_redirects"), [...redirects].map(([f, t]) => `${f} ${t} 301`).join("\n") + "\n");
@@ -678,7 +693,9 @@ write(
 console.log(`Wrote ${redirects.size} legacy redirects`);
 
 /* 404 */
-write(path.join(DIST, "404.html"), minifyHTML(T.layout({
+write(path.join(DIST, "404.html"), rebase(minifyHTML(T.layout({
+  preview: PREVIEW,
+  base: BASE,
   site,
   page: { path: "/404.html", title: "Page Not Found" },
   headHtml: `<title>Page Not Found | ${site.name}</title><meta name="robots" content="noindex">`,
@@ -689,7 +706,7 @@ write(path.join(DIST, "404.html"), minifyHTML(T.layout({
     <p>Or call us 24/7 at <a href="${site.phoneHref}">${site.phoneDisplay}</a>.</p>
   </div></article>`,
   bodyClass: "page-404",
-})));
+}))));
 
 /* sitemap + robots + llms.txt */
 const urls = manifest
@@ -700,7 +717,13 @@ const urls = manifest
   })
   .join("\n");
 write(path.join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-write(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /thank-you/\n\nSitemap: ${site.domain}/sitemap.xml\n`);
+write(
+  path.join(DIST, "robots.txt"),
+  PREVIEW
+    ? "# Preview build — not the live site.\nUser-agent: *\nDisallow: /\n"
+    : `User-agent: *\nAllow: /\nDisallow: /thank-you/\n\nSitemap: ${site.domain}/sitemap.xml\n`
+);
+if (PREVIEW) write(path.join(DIST, ".nojekyll"), "");
 write(path.join(DIST, "llms.txt"), `# ${site.name}\n\n> ${site.tagline}. Arizona personal injury law firm serving Phoenix and the East Valley. Free consultations 24/7 at ${site.phoneDisplay}. 100% contingency — no fee unless we win.\n\n## Key pages\n- [Practice Areas](${site.domain}/practice-areas/)\n- [Locations](${site.domain}/locations/)\n- [About](${site.domain}/about-us/)\n- [Contact](${site.domain}/contact-us/)\n`);
 
-console.log(`Built ${count} pages -> dist/`);
+console.log(`Built ${count} pages -> dist/${BASE ? ` (base ${BASE})` : ""}${PREVIEW ? " [preview: noindex]" : ""}`);

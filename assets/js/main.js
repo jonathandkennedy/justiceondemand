@@ -2,6 +2,14 @@
 (function () {
   "use strict";
 
+  /* Preview deploys (e.g. GitHub Pages project sites) live under a subpath;
+     the build stamps it on <html data-base>. Prefix any link this script
+     writes so navigation works there and on the live root domain alike. */
+  var BASE = document.documentElement.getAttribute("data-base") || "";
+  function url(p) {
+    return BASE + p;
+  }
+
   var header = document.querySelector(".site-header");
 
   /* ---------------- header scroll state ---------------- */
@@ -81,36 +89,36 @@
     mobileNav.innerHTML =
       '<nav class="mobile-nav__panel" aria-label="Mobile navigation">' +
       '<ul class="mobile-nav__list">' +
-      '<li><a href="/">Home</a></li>' +
+      '<li><a href="' + url("/") + '">Home</a></li>' +
       '<li class="mobile-nav__group"><button type="button" data-toggle>Practice Areas<span aria-hidden="true">+</span></button><ul hidden>' +
-      '<li><a href="/practice-areas/">All Practice Areas</a></li>' +
-      '<li><a href="/phoenix-car-accident-attorney/">Car Accidents</a></li>' +
-      '<li><a href="/phoenix-truck-accident-attorney/">Truck Accidents</a></li>' +
-      '<li><a href="/phoenix-motorcycle-accident-attorney/">Motorcycle Accidents</a></li>' +
-      '<li><a href="/phoenix-rideshare-accident-attorney/">Rideshare Accidents</a></li>' +
-      '<li><a href="/phoenix-slip-and-fall-accident-attorney/">Slip and Fall Accidents</a></li>' +
-      '<li><a href="/wrongful-death-lawyer/">Wrongful Death</a></li>' +
+      '<li><a href="' + url("/practice-areas/") + '">All Practice Areas</a></li>' +
+      '<li><a href="' + url("/phoenix-car-accident-attorney/") + '">Car Accidents</a></li>' +
+      '<li><a href="' + url("/phoenix-truck-accident-attorney/") + '">Truck Accidents</a></li>' +
+      '<li><a href="' + url("/phoenix-motorcycle-accident-attorney/") + '">Motorcycle Accidents</a></li>' +
+      '<li><a href="' + url("/phoenix-rideshare-accident-attorney/") + '">Rideshare Accidents</a></li>' +
+      '<li><a href="' + url("/phoenix-slip-and-fall-accident-attorney/") + '">Slip and Fall Accidents</a></li>' +
+      '<li><a href="' + url("/wrongful-death-lawyer/") + '">Wrongful Death</a></li>' +
       "</ul></li>" +
       '<li class="mobile-nav__group"><button type="button" data-toggle>Locations<span aria-hidden="true">+</span></button><ul hidden>' +
-      '<li><a href="/locations/">Our Offices</a></li>' +
-      '<li><a href="/personal-injury-attorney-for-phoenix-az/">Phoenix</a></li>' +
-      '<li><a href="/mesa-personal-injury-attorney/">Mesa</a></li>' +
-      '<li><a href="/gilbert-personal-injury-attorney/">Gilbert</a></li>' +
-      '<li><a href="/chandler-personal-injury-attorney/">Chandler</a></li>' +
-      '<li><a href="/scottsdale-personal-injury-attorney/">Scottsdale</a></li>' +
-      '<li><a href="/tempe-personal-injury-attorney/">Tempe</a></li>' +
-      '<li><a href="/glendale-personal-injury-attorney/">Glendale</a></li>' +
-      '<li><a href="/surprise-personal-injury-attorney/">Surprise</a></li>' +
-      '<li><a href="/queen-creek-personal-injury-attorney/">Queen Creek</a></li>' +
-      '<li><a href="/east-valley-personal-injury-attorney/">East Valley</a></li>' +
-      '<li><a href="/tucson-personal-injury-attorney/">Tucson</a></li>' +
-      '<li><a href="/flagstaff-personal-injury-attorney/">Flagstaff</a></li>' +
+      '<li><a href="' + url("/locations/") + '">Our Offices</a></li>' +
+      '<li><a href="' + url("/personal-injury-attorney-for-phoenix-az/") + '">Phoenix</a></li>' +
+      '<li><a href="' + url("/mesa-personal-injury-attorney/") + '">Mesa</a></li>' +
+      '<li><a href="' + url("/gilbert-personal-injury-attorney/") + '">Gilbert</a></li>' +
+      '<li><a href="' + url("/chandler-personal-injury-attorney/") + '">Chandler</a></li>' +
+      '<li><a href="' + url("/scottsdale-personal-injury-attorney/") + '">Scottsdale</a></li>' +
+      '<li><a href="' + url("/tempe-personal-injury-attorney/") + '">Tempe</a></li>' +
+      '<li><a href="' + url("/glendale-personal-injury-attorney/") + '">Glendale</a></li>' +
+      '<li><a href="' + url("/surprise-personal-injury-attorney/") + '">Surprise</a></li>' +
+      '<li><a href="' + url("/queen-creek-personal-injury-attorney/") + '">Queen Creek</a></li>' +
+      '<li><a href="' + url("/east-valley-personal-injury-attorney/") + '">East Valley</a></li>' +
+      '<li><a href="' + url("/tucson-personal-injury-attorney/") + '">Tucson</a></li>' +
+      '<li><a href="' + url("/flagstaff-personal-injury-attorney/") + '">Flagstaff</a></li>' +
       "</ul></li>" +
-      '<li><a href="/about-us/">About Us</a></li>' +
-      '<li><a href="/blog/">Blog</a></li>' +
-      '<li><a href="/contact-us/">Contact Us</a></li>' +
+      '<li><a href="' + url("/about-us/") + '">About Us</a></li>' +
+      '<li><a href="' + url("/blog/") + '">Blog</a></li>' +
+      '<li><a href="' + url("/contact-us/") + '">Contact Us</a></li>' +
       "</ul>" +
-      '<a class="button button-primary mobile-nav__cta" href="/contact-us/">Free Consultation</a>' +
+      '<a class="button button-primary mobile-nav__cta" href="' + url("/contact-us/") + '">Free Consultation</a>' +
       "</nav>";
     document.body.appendChild(mobileNav);
     mobileNav.addEventListener("click", function (e) {
@@ -181,7 +189,7 @@
           data.forEach(function (v, k) { payload[k] = v; });
           localStorage.setItem("jod-lead-draft", JSON.stringify(payload));
         } catch (err) { /* storage unavailable — continue */ }
-        window.location.href = "/thank-you/";
+        window.location.href = url("/thank-you/");
         return;
       }
       e.preventDefault();
@@ -195,7 +203,7 @@
       })
         .then(function (res) {
           if (!res.ok) throw new Error("send failed");
-          window.location.href = "/thank-you/";
+          window.location.href = url("/thank-you/");
         })
         .catch(function () {
           btn.disabled = false;

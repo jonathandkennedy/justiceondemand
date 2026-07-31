@@ -65,6 +65,30 @@ python3 tools/import-wp.py path/to/export.xml
 python3 tools/optimize-images.py   # after downloading new images
 ```
 
+## Shareable preview (GitHub Pages)
+
+Pushing to the feature branch runs `.github/workflows/deploy-preview.yml`,
+which QA-checks the production build, then rebuilds for the Pages subpath and
+deploys — giving a clickable copy of all 144 pages.
+
+**One-time setup:** repository Settings → Pages → Source: **GitHub Actions**.
+(Private repos need GitHub Pro/Team for Pages.)
+
+The preview is deliberately not crawlable: `PREVIEW=1` stamps every page
+`noindex,nofollow` and emits a `Disallow: /` robots.txt, so the staging copy
+can never compete with justiceondemand.com in search. Canonicals still point at
+the live domain.
+
+Building for a subpath locally:
+
+```bash
+BASE_PATH=/justiceondemand PREVIEW=1 node build.mjs
+```
+
+`BASE_PATH` prefixes every root-relative URL and is exposed to the front-end as
+`<html data-base>`, which `assets/js/main.js` reads so script-generated links
+(mobile nav, form redirect) work under the subpath too.
+
 ## SEO
 
 - Every exported URL renders at the same path (verified by `npm run check`).
