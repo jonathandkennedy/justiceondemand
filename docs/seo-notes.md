@@ -71,3 +71,25 @@ Remaining flags — need the client/content team (no code change appropriate):
    "blog") — harmless; ignore.
 4. `/gilbert-personal-injury-attorney/` opener mentions the East Valley —
    reviewed, correct usage (false positive).
+
+## Legacy-URL redirects (old live site → new build)
+
+The old live site used category-prefixed post permalinks; the new content
+moved those 14 posts to root paths, and 6 `/category/*` archives are gone.
+Verified against the old sitemaps (51 URLs): **all 51 now resolve** — 31 map
+1:1, 20 redirect.
+
+Shipped three ways (pick per host):
+- static stub pages with instant meta-refresh + canonical (work anywhere)
+- `dist/_redirects` — Netlify/Cloudflare Pages
+- `dist/redirects.htaccess` — Apache / WP Engine redirect rules
+
+When the site returns to WordPress, enter these as proper 301s (Redirection
+plugin or WP Engine rules) and delete the stubs.
+
+## Analytics (config-gated)
+
+`content/site.json` → `gtmId` is empty, so no tracking code renders. Set it to
+the firm's GTM container ID and rebuild to enable. The site already pushes
+`call_click` (every tel: tap, with placement) and `lead_form_submit` events to
+`dataLayer` for conversion tracking.

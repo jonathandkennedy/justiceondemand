@@ -616,6 +616,56 @@ for (const page of manifest) {
   count++;
 }
 
+/* Legacy-URL redirects: the old live site used category-prefixed post
+ * permalinks (/services/<slug>/ etc.) and category archives. Map every old
+ * URL to its new home so nothing 404s at launch. Emitted three ways:
+ *   - static stub pages (meta refresh + canonical) so any host works
+ *   - dist/_redirects (Netlify/Cloudflare syntax)
+ *   - dist/redirects.htaccess (Apache/WP Engine snippet)
+ */
+// Exact legacy URLs from the old live sitemap (July 2026 crawl); posts moved
+// from /%category%/%postname%/ to /%postname%/ in the new permalink scheme.
+const LEGACY_POST_PREFIX = {
+  "/car-accidents/top-5-things-not-to-do-after-an-accident/": "top-5-things-not-to-do-after-an-accident",
+  "/faqs/what-is-a-loss-of-earnings-claim/": "what-is-a-loss-of-earnings-claim",
+  "/faqs/what-is-a-loss-of-use-claim/": "what-is-a-loss-of-use-claim",
+  "/general/how-to-pick-a-pi-lawyer/": "how-to-pick-a-pi-lawyer",
+  "/general/queen-creek-dog-bite-lawyer/": "queen-creek-dog-bite-lawyer",
+  "/general/queen-creek-personal-injury-lawyer/": "queen-creek-personal-injury-lawyer",
+  "/general/why-do-people-hate-lawyers/": "why-do-people-hate-lawyers",
+  "/motorcycle-accident/queen-creek-motorcycle-accident/": "queen-creek-motorcycle-accident",
+  "/services/gilbert-slip-and-fall-lawyer/": "gilbert-slip-and-fall-lawyer",
+  "/services/queen-creek-brain-inury-lawyer/": "queen-creek-brain-inury-lawyer",
+  "/services/queen-creek-pedestrian-injury-lawyer/": "queen-creek-pedestrian-injury-lawyer",
+  "/services/queen-creek-product-liability-lawyer/": "queen-creek-product-liability-lawyer",
+  "/services/queen-creek-wrongful-death-lawyer-free-consultation/": "queen-creek-wrongful-death-lawyer-free-consultation",
+  "/truck-accident/queen-creek-truck-accident-lawyer/": "queen-creek-truck-accident-lawyer",
+};
+const bySlug = new Map(manifest.map((p) => [p.slug, p.path]));
+const redirects = new Map();
+for (const [from, slug] of Object.entries(LEGACY_POST_PREFIX)) {
+  if (bySlug.has(slug)) redirects.set(from, bySlug.get(slug));
+}
+// old category archives -> blog (closest surviving equivalent)
+for (const cat of ["car-accidents", "faqs", "general", "motorcycle-accident", "services", "truck-accident"]) {
+  redirects.set(`/category/${cat}/`, "/blog/");
+}
+for (const [from, to] of redirects) {
+  write(
+    path.join(DIST, from.slice(1) + "index.html"),
+    `<!DOCTYPE html>\n<html lang="en-US"><head><meta charset="UTF-8"><title>Redirecting…</title>` +
+      `<meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="${site.domain}${to}">` +
+      `<meta name="robots" content="noindex"></head><body><p>This page has moved to <a href="${to}">${site.domain}${to}</a>.</p></body></html>\n`
+  );
+}
+write(path.join(DIST, "_redirects"), [...redirects].map(([f, t]) => `${f} ${t} 301`).join("\n") + "\n");
+write(
+  path.join(DIST, "redirects.htaccess"),
+  "# 301s for legacy URLs (old category-prefixed permalinks). Paste into .htaccess or WP Engine redirect rules.\n" +
+    [...redirects].map(([f, t]) => `Redirect 301 ${f} ${t}`).join("\n") + "\n"
+);
+console.log(`Wrote ${redirects.size} legacy redirects`);
+
 /* 404 */
 write(path.join(DIST, "404.html"), minifyHTML(T.layout({
   site,

@@ -212,6 +212,21 @@
     });
   });
 
+  /* ---------------- conversion events (no-op unless a tag manager listens) -- */
+  function track(event, detail) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: event }, detail || {}));
+  }
+  document.addEventListener("click", function (e) {
+    var tel = e.target.closest('a[href^="tel:"]');
+    if (tel) track("call_click", { link_location: tel.className || "content" });
+  });
+  document.querySelectorAll(".js-consult-form").forEach(function (form) {
+    form.addEventListener("submit", function () {
+      track("lead_form_submit", { form_location: form.closest("footer") ? "footer" : "page" });
+    });
+  });
+
   /* ---------------- hero video: respect reduced motion / save data ---------- */
   var video = document.querySelector(".hero-home__video");
   if (video) {

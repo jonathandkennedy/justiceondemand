@@ -52,6 +52,7 @@ for (const file of pages) {
   const html = fs.readFileSync(file, "utf8");
   const rel = "/" + path.relative(DIST, file).replace(/index\.html$/, "");
   if (file.endsWith("404.html")) continue;
+  if (html.includes('http-equiv="refresh"')) continue; // legacy-URL redirect stub
   if (!/<title>[^<]+<\/title>/.test(html)) { console.log(`NO TITLE: ${rel}`); failures++; }
   if (!/name="description" content="[^"]+"/.test(html)) { console.log(`NO DESC: ${rel}`); failures++; }
   if (!/rel="canonical"/.test(html)) { console.log(`NO CANONICAL: ${rel}`); failures++; }
