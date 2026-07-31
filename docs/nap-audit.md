@@ -40,10 +40,14 @@ launch.
    - **Action:** if the Chandler office is active, add a location page (and
      link it from the GBP website field). If not, retire the GBP listing.
 
-3. **Gilbert HQ (1525 S. Higley Rd. Suite 104) has no GBP listing** in the
-   local pack data we pulled. If Gilbert is the primary office (old site + new
-   content both say so), a claimed, review-active Gilbert listing is the
-   single highest-impact local SEO item available.
+3. **Gilbert: Yelp listing exists, Google Business Profile does not.**
+   The firm has a Yelp page for Gilbert
+   (yelp.com/biz/justice-on-demand-gilbert), but local-pack searches centered
+   on 1525 S. Higley Rd — at both 8 km and 40 km radius — return **no Google
+   Business Profile for Gilbert**; only Queen Creek, Mesa, and Chandler.
+   Since Gilbert is the primary/HQ office on both the old and new site,
+   creating and claiming a Gilbert GBP is the single highest-impact local SEO
+   action available. Keep the Yelp listing's NAP identical to the site's.
 
 ## Data sources
 
