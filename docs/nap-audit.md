@@ -60,3 +60,36 @@ launch.
   sub-organizations; per-office LocalBusiness schema on each location page.
 - Review counts/ratings cited sitewide (5.0★ across 50 Google reviews) come
   from the three claimed GBP listings above.
+
+## Review profiles now linked from the site
+
+| Network | Listing | Rating | Reviews |
+| --- | --- | ---: | ---: |
+| Google | Queen Creek office | 5.0 | 31 |
+| Google | Mesa office | 5.0 | 13 |
+| Google | Chandler office | 5.0 | 6 |
+| Yelp | Gilbert | — | — (blocked from automated read; fill in from the listing) |
+
+All four are linked from the footer, from the reviews section ("See every
+review"), and declared in the organization schema's `sameAs` — which ties the
+website entity to the firm's claimed listings and helps Google consolidate the
+brand across citations.
+
+**Not marked up as `aggregateRating`.** Google's review-snippet policy
+disallows marking up ratings a business collected about itself on third-party
+sites. The 5.0/50-review figure appears as visible social proof with links to
+the sources, which is compliant; adding the schema property would risk a manual
+action.
+
+## Testimonial text — pending
+
+`content/reviews.json` → `testimonials` drives the review cards. It is empty,
+so the section currently renders the verified per-profile rating summary.
+Google and Yelp both block automated reading of review text, so the quotes need
+to come from the client:
+
+- paste the review text (reviewer name, star rating, date, source), or
+- supply a Google Places API key / Yelp Fusion API key for a compliant pull.
+
+Once populated, the cards render the real quotes with attribution and a link
+back to the source listing — no template changes needed.

@@ -1,0 +1,44 @@
+{
+  "_note": "Client testimonials shown on the site. Paste the real review text from the firm's Google and Yelp profiles into `testimonials` (quote, author, source, sourceUrl, rating, date). While `testimonials` is empty, the reviews section renders the verified rating summary from `profiles` instead. Only publish reviews the firm actually received; keep wording verbatim.",
+  "aggregate": {
+    "rating": 5,
+    "count": 50,
+    "note": "Sum of the three claimed Google Business Profiles below (31 + 13 + 6). Displayed as social proof only — deliberately NOT emitted as aggregateRating schema, since Google's review-snippet policy disallows self-serving markup of reviews collected on third-party sites."
+  },
+  "profiles": [
+    {
+      "id": "gbp-queen-creek",
+      "network": "Google",
+      "label": "Queen Creek office",
+      "rating": 5,
+      "reviews": 31,
+      "url": "https://www.google.com/maps?cid=14816662524030698499"
+    },
+    {
+      "id": "gbp-mesa",
+      "network": "Google",
+      "label": "Mesa office",
+      "rating": 5,
+      "reviews": 13,
+      "url": "https://www.google.com/maps?cid=4286590709018090136"
+    },
+    {
+      "id": "gbp-chandler",
+      "network": "Google",
+      "label": "Chandler office",
+      "rating": 5,
+      "reviews": 6,
+      "url": "https://www.google.com/maps?cid=20037480404293326"
+    },
+    {
+      "id": "yelp-gilbert",
+      "network": "Yelp",
+      "label": "Gilbert",
+      "rating": null,
+      "reviews": null,
+      "url": "https://www.yelp.com/biz/justice-on-demand-gilbert",
+      "note": "Rating/review count not yet confirmed — Yelp blocks automated reads. Fill in from the live listing."
+    }
+  ],
+  "testimonials": []
+}

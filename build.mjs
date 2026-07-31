@@ -10,6 +10,7 @@ const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
 const site = readJSON("content/site.json");
 const manifest = readJSON("content/pages.json");
+const reviews = readJSON("content/reviews.json");
 const imageManifest = fs.existsSync("assets/img/uploads/manifest.json")
   ? readJSON("assets/img/uploads/manifest.json")
   : {};
@@ -285,7 +286,7 @@ function renderInterior(page, body) {
     bodyHtml += T.relatedCards("Visit an Office", offices);
   }
   if (LANDING_RELATED[page.path]) bodyHtml += T.relatedCards("Related Pages", LANDING_RELATED[page.path]);
-  bodyHtml += T.reviewsBand(site);
+  bodyHtml += T.reviewsBand(site, reviews);
 
   const head =
     S.headMeta({ site, page, title, desc }) +
@@ -319,7 +320,7 @@ function renderLocation(page, body) {
   }
   bodyHtml += `<article class="content-page"><div class="content-page__inner prose">${body}</div></article>`;
   bodyHtml += T.relatedCards("Our Arizona Offices", site.offices.filter((o) => o.path !== page.path).map((o) => ({ label: o.name, path: o.path })));
-  bodyHtml += T.reviewsBand(site);
+  bodyHtml += T.reviewsBand(site, reviews);
   const head =
     S.headMeta({ site, page, title, desc }) +
     (office ? S.ldTag(S.localBusinessSchema(site, office)) : "") +
@@ -372,7 +373,7 @@ function renderBlogIndex(page) {
     .join("");
   let bodyHtml = T.heroInternal(site, { kicker: "Insights & Answers", title: "Personal Injury Blog", trail: trailFor(page), compact: true });
   bodyHtml += `<section class="blog-index"><div class="blog-index__grid">${cards}</div></section>`;
-  bodyHtml += T.reviewsBand(site);
+  bodyHtml += T.reviewsBand(site, reviews);
   const head = S.headMeta({ site, page, title, desc }) + S.ldTag(S.webPageSchema(site, page, title, desc));
   return T.layout({ site, page, headHtml: head, bodyHtml, bodyClass: "page-blog" });
 }
@@ -405,7 +406,7 @@ function renderContact(page, body) {
 </section>`;
   bodyHtml += `<article class="content-page"><div class="content-page__inner prose">${body}</div></article>`;
   bodyHtml += T.relatedCards("Related Pages", CONTACT_RELATED);
-  bodyHtml += T.reviewsBand(site);
+  bodyHtml += T.reviewsBand(site, reviews);
   const head = S.headMeta({ site, page, title, desc }) + S.ldTag(S.webPageSchema(site, page, title, desc)) + S.ldTag(S.breadcrumbSchema(site, trail));
   return T.layout({ site, page, headHtml: head, bodyHtml, bodyClass: "page-contact" });
 }
@@ -548,7 +549,7 @@ function renderHome(page) {
   </div>
 </section>
 
-${T.reviewsBand(site)}
+${T.reviewsBand(site, reviews)}
 
 ${T.faqAccordion(faqs, "A Satisfaction Guarantee That Puts You First")}
 

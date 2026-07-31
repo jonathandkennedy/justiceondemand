@@ -127,7 +127,12 @@
     { "label": "Flagstaff", "path": "/flagstaff-personal-injury-attorney/" },
     { "label": "Our Offices", "path": "/locations/" }
   ],
-  "socials": [],
+  "socials": [
+    { "label": "Yelp", "url": "https://www.yelp.com/biz/justice-on-demand-gilbert" },
+    { "label": "Google — Queen Creek", "url": "https://www.google.com/maps?cid=14816662524030698499" },
+    { "label": "Google — Mesa", "url": "https://www.google.com/maps?cid=4286590709018090136" },
+    { "label": "Google — Chandler", "url": "https://www.google.com/maps?cid=20037480404293326" }
+  ],
   "formEndpoint": "",
   "gtmId": ""
 }

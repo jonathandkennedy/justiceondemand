@@ -1325,3 +1325,46 @@ html.menu-open {
   letter-spacing: 0.12em;
   margin-right: 2px;
 }
+
+/* ---------- review profile links ---------- */
+.reviews-home__sources {
+  margin: var(--space-xl) 0 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.reviews-home__sources a {
+  color: var(--color-brand-gold);
+  text-decoration: none;
+  margin: 0 6px;
+  white-space: nowrap;
+}
+.reviews-home__sources a:hover {
+  text-decoration: underline;
+}
+.reviews-home__author {
+  font-style: normal;
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+}
+.site-footer .footer__profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: var(--space-md);
+}
+.site-footer .footer__profiles a {
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.site-footer .footer__profiles a:hover {
+  color: var(--color-brand-gold);
+}
