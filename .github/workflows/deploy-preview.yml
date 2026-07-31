@@ -1,0 +1,89 @@
+name: Deploy preview to GitHub Pages
+
+# Publishes a browsable copy of the site so the team and client can click
+# through all pages without running anything locally.
+#
+# The preview is built with BASE_PATH (GitHub Pages project sites are served
+# from /<repo>/) and PREVIEW=1, which stamps every page noindex,nofollow and
+# emits a Disallow-all robots.txt — the live domain owns this content and a
+# crawlable duplicate would compete with it.
+#
+# One-time setup: repository Settings → Pages → Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [claude/justice-on-demand-redesign-oxbqda]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Validate the production build first: URL parity with the WordPress
+      # export, no broken internal refs, and complete meta on every page.
+      - name: Build and QA (production paths)
+        run: |
+          node build.mjs
+          node tools/check-site.mjs
+
+      - name: Audit content and interlinking
+        run: python3 tools/audit-content.py
+
+      - name: Rebuild for the Pages subpath
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
+          PREVIEW: "1"
+        run: node build.mjs
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  # Pages must be switched on in repository settings before anything can be
+  # deployed. Probe for it so a missing one-time setup shows up as a skipped
+  # job with instructions, rather than a red X and an opaque 404.
+  check-pages:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.probe.outputs.enabled }}
+    steps:
+      - id: probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages")
+          if [ "$code" = "200" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=GitHub Pages not enabled::The site built and passed QA, but there is nowhere to publish it yet. Enable it once at Settings -> Pages -> Source: GitHub Actions, then re-run this workflow."
+          fi
+
+  deploy:
+    needs: [build, check-pages]
+    if: needs.check-pages.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

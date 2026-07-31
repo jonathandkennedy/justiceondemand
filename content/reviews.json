@@ -1,0 +1,113 @@
+{
+  "_note": "Real client reviews from the firm's Google Business Profiles, quoted verbatim. Where Google truncated the review text with a 'More' link, the quote ends in an ellipsis and `truncated: true` — never complete a truncated review from imagination; paste the full text from the listing to replace it. Every profile shows a 100% five-star distribution, which is why each entry is rated 5.",
+  "aggregate": {
+    "rating": 5,
+    "count": 63,
+    "note": "Verified sum of the firm's four Google Business Profiles: Queen Creek 31 + Gilbert 15 + Mesa/Baseline 13 + Mesa/Hampton 4. Displayed as social proof only — deliberately NOT emitted as aggregateRating schema, since Google's review-snippet policy disallows self-serving markup of reviews collected on third-party sites."
+  },
+  "profiles": [
+    {
+      "id": "gbp-queen-creek",
+      "network": "Google",
+      "label": "Queen Creek office",
+      "rating": 5,
+      "reviews": 31,
+      "url": "https://www.google.com/maps?cid=14816662524030698499"
+    },
+    {
+      "id": "gbp-gilbert",
+      "network": "Google",
+      "label": "Gilbert office",
+      "rating": 5,
+      "reviews": 15,
+      "url": "https://www.google.com/search?kgmid=/g/11y4bq__th"
+    },
+    {
+      "id": "gbp-mesa-baseline",
+      "network": "Google",
+      "label": "Mesa office (Baseline Rd)",
+      "rating": 5,
+      "reviews": 13,
+      "url": "https://www.google.com/maps?cid=4286590709018090136"
+    },
+    {
+      "id": "gbp-mesa-hampton",
+      "network": "Google",
+      "label": "Mesa office (Hampton Ave)",
+      "rating": 5,
+      "reviews": 4,
+      "url": "https://www.google.com/maps/search/?api=1&query=Justice+On+Demand+10207+E+Hampton+Ave+Ste+201+Mesa+AZ+85209"
+    },
+    {
+      "id": "yelp-gilbert",
+      "network": "Yelp",
+      "label": "Gilbert",
+      "rating": null,
+      "reviews": null,
+      "url": "https://www.yelp.com/biz/justice-on-demand-gilbert",
+      "note": "Rating/review count not yet confirmed — Yelp blocks automated reads."
+    }
+  ],
+  "testimonials": [
+    {
+      "author": "Brent Clouse",
+      "quote": "When our daughter was in a car accident we called Christian at Justice on Demand and he took care of everything. He helped us understand what we needed to do to get everything from our car taken care of, medical care and documentation.…",
+      "rating": 5,
+      "source": "Google",
+      "sourceUrl": "https://www.google.com/search?kgmid=/g/11y4bq__th",
+      "dateText": "a year ago",
+      "truncated": true,
+      "profile": "gbp-gilbert"
+    },
+    {
+      "author": "Katelyn Woffinden",
+      "quote": "Had a great experience with Justice on Demand. Christian was involved and communicative throughout the whole process. Would highly recommend for all of your personal injury needs!",
+      "rating": 5,
+      "source": "Google",
+      "sourceUrl": "https://www.google.com/search?kgmid=/g/11y4bq__th",
+      "dateText": "2 years ago",
+      "truncated": false,
+      "profile": "gbp-gilbert"
+    },
+    {
+      "author": "Jasen Bean",
+      "quote": "I can't thank Justice on Demand enough for their exceptional service! After my car accident, I was overwhelmed and unsure of what to do. The personal injury attorneys at Justice on Demand stepped in and handled everything with utmost…",
+      "rating": 5,
+      "source": "Google",
+      "sourceUrl": "https://www.google.com/search?kgmid=/g/11y4bq__th",
+      "dateText": "2 years ago",
+      "truncated": true,
+      "profile": "gbp-gilbert"
+    },
+    {
+      "author": "Sumitkumar Bag",
+      "quote": "Justice On Demand provided exceptional legal support when I needed it most. Professional, responsive, and truly committed to client success. Highly recommended!",
+      "rating": 5,
+      "source": "Google",
+      "sourceUrl": "https://www.google.com/search?kgmid=/g/11y4bq__th",
+      "dateText": "a year ago",
+      "truncated": false,
+      "profile": "gbp-gilbert"
+    },
+    {
+      "author": "SouthGinger",
+      "quote": "I recently got into an accident at the start of 2024 (thanks snowbird), and my insurance company was barely willing to cover my costs. My friend recommended I get a personal injury attorney. I came to this place and worked with Christian,…",
+      "rating": 5,
+      "source": "Google",
+      "sourceUrl": "https://www.google.com/search?kgmid=/g/11y4bq__th",
+      "dateText": "2 years ago",
+      "truncated": true,
+      "profile": "gbp-gilbert"
+    },
+    {
+      "author": "Azoth Nightray",
+      "quote": "Christian did a wonderful job of representing me and getting the best outcome!",
+      "rating": 5,
+      "source": "Google",
+      "sourceUrl": "https://www.google.com/search?kgmid=/g/11y4bq__th",
+      "dateText": "3 months ago",
+      "truncated": false,
+      "profile": "gbp-gilbert"
+    }
+  ]
+}

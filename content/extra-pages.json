@@ -1,0 +1,18 @@
+[
+  {
+    "path": "/locations/justice-on-demand-mesa-baseline-az-location/",
+    "slug": "justice-on-demand-mesa-baseline-az-location",
+    "type": "page",
+    "template": "location-detail",
+    "title": "Mesa, AZ Office on Baseline Road",
+    "h1": "Justice On Demand — Mesa, AZ Office on Baseline Road",
+    "seo_title": "Mesa Personal Injury Attorney on Baseline Rd | Justice On Demand",
+    "seo_desc": "Justice On Demand's west Mesa office at 1148 W. Baseline Rd. Free consultations with an Arizona personal injury attorney, open 24 hours. Call (480) 934-0676.",
+    "focus_kw": "mesa personal injury attorney",
+    "date": "2026-07-31",
+    "modified": "2026-07-31",
+    "categories": [],
+    "body": "pages/justice-on-demand-mesa-baseline-az-location.html",
+    "_note": "Not in the WordPress export — the firm's second Mesa office. Pages listed here are merged into the manifest at build time so a WP re-import never drops them."
+  }
+]
